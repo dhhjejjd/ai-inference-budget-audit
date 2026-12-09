@@ -22,3 +22,11 @@ of the whole quality curve.
 This revision also corrects stale Lean source in the original snapshot's
 large-pool module. The archive includes the pinned project, ordered source
 list, and source/Lean kernel replay log in `verification/`.
+
+`MemoQueryTree.read_once_realization` eliminates repeated reads from any
+valid finite query tree over a single fixed table while preserving both
+the output law and expected paid cache misses. Thus
+`FrozenCachedLower.actual_cache_miss_lower` removes the read-once input
+hypothesis when the original cost is defined as first cache misses.
+This does not yet represent the separate upper-bound sampling procedure as
+a finite query tree. See `verification/independent-cache-misses.log`.
