@@ -1,17 +1,24 @@
 # Auditing inference-budget choices with paid labels
 
-This collection studies fixed, finite candidate pools with unknown binary
-correctness labels. The results are about statistical guarantees in this
-model, not empirical evaluations of a particular model or a complete theory
-of inference-time compute.
+The model has one finite, fixed ranked table of unknown Boolean correctness
+labels. A candidate budget is the size of a uniform sample without replacement
+from that table. The returned budget needs to be near optimal, not an estimate
+of the whole quality curve.
 
-* `FrozenGeometricLower.actual_geometric_lower` lower-bounds the expected
-  number of paid label calls on a fixed-pool reference distribution. The
-  theorem uses actual Boolean pool regret and a valid adaptive read-once
-  query tree.
-* `FrozenSharedLower`, `FrozenFrontierRate`, `FrozenRichRate`, and
-  `FrozenLargePoolLower` record related lower bounds and restricted
-  parameter regimes. See each statement for its assumptions.
-* The historical source and kernel replay logs are in `verification/`.
-  The source modules are listed in dependency order in `modules.txt`.
-  The Mathlib revision and Lean toolchain are pinned.
+* `FrozenAllPoolLower.actual_all_pool_lower`: for every pool size `L ≥ 2`,
+  every valid read-once query tree that is correct for every hidden table has
+  some fixed table on which its expected paid calls are at least
+  `c B log(1+L/B)`, where `B = log(1/δ)/ε²`, for
+  `0 < ε ≤ 1/8`, `0 < δ ≤ 1/16` and an explicit universal `c > 0`.
+* `FrozenHalfTapes.actual_two_tapes_need_query`: the complementary
+  prefix/tail tables supply the endpoint argument for small pools.
+  `FrozenSingletonPool.singleton_zero_queries` covers the essential `L=1`
+  exception.
+* This is a lower bound on expected queries over the policy's random coins,
+  on a particular deterministic label table. It does not estimate performance
+  on unseen prompts or identify a complete minimax theorem for a broader
+  policy class.
+
+This revision also corrects stale Lean source in the original snapshot's
+large-pool module. The archive includes the pinned project, ordered source
+list, and source/Lean kernel replay log in `verification/`.
